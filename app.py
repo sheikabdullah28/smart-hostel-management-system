@@ -1,8 +1,10 @@
 import sqlite3
+import importlib
 from flask import Flask, Response, render_template, request, redirect, url_for, flash, session
 
 try:
-    import mysql.connector
+    mysql = importlib.import_module('mysql')
+    importlib.import_module('mysql.connector')
 except ImportError:  # pragma: no cover - environment-specific fallback
     mysql = None
 from config import (
@@ -11,6 +13,7 @@ from config import (
     MYSQL_USER,
     MYSQL_PASSWORD,
     MYSQL_DATABASE,
+    USE_MYSQL,
     SECRET_KEY,
     UPLOAD_FOLDER
 )
@@ -21,7 +24,7 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 
 def get_db_connection():
-    if mysql is not None:
+    if USE_MYSQL and mysql is not None:
         try:
             return mysql.connector.connect(
                 host=MYSQL_HOST,

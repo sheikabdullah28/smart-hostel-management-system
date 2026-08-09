@@ -9,3 +9,4 @@ MYSQL_HOST = 'localhost'
 MYSQL_USER = 'root'
 MYSQL_PASSWORD = ''   # XAMPP default empty password
 MYSQL_DATABASE = 'smart_hostel'
+USE_MYSQL = os.environ.get('USE_MYSQL', '').lower() in {'1', 'true', 'yes'}
