@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card p-4">
+      <h5>Welcome</h5>
+      <p class="mb-0">{{ student['full_name'] }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4">
+      <h5>Available Rooms</h5>
+      <p class="display-6">{{ rooms|length }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-4">
+      <h5>Open Complaints</h5>
+      <p class="display-6">{{ complaints|length }}</p>
+    </div>
+  </div>
+</div>
+<div class="row g-4 mt-2">
+  <div class="col-lg-6">
+    <div class="card p-4">
+      <h5>Recent Notices</h5>
+      <ul>
+        {% for notice in notices %}
+          <li><strong>{{ notice['title'] }}</strong> - {{ notice['message'] }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card p-4">
+      <h5>Quick Links</h5>
+      <a class="d-block mb-2" href="{{ url_for('rooms') }}">View Rooms</a>
+      <a class="d-block mb-2" href="{{ url_for('complaints') }}">Raise Complaint</a>
+      <a class="d-block mb-2" href="{{ url_for('visitors') }}">Visitor Entry</a>
+      <a class="d-block mb-2" href="{{ url_for('fees') }}">Fee Status</a>
+      <a class="d-block mb-2" href="{{ url_for('my_room') }}">My Room</a>
+      <a class="d-block mb-2" href="{{ url_for('settings') }}">Settings</a>
+      <a class="d-block" href="{{ url_for('notices') }}">Notice Board</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

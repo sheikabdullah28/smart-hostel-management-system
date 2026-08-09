@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <h3 class="mb-3">Student Registration</h3>
+      <form method="post">
+        <div class="row g-3">
+          <div class="col-md-6"><input class="form-control" name="full_name" placeholder="Full Name" required></div>
+          <div class="col-md-6"><input class="form-control" name="email" type="email" placeholder="Email" required></div>
+          <div class="col-md-6"><input class="form-control" name="phone" placeholder="Phone"></div>
+          <div class="col-md-6"><input class="form-control" name="password" type="password" placeholder="Password" required></div>
+          <div class="col-md-6"><input class="form-control" name="course" placeholder="Course"></div>
+          <div class="col-md-6"><input class="form-control" name="department" placeholder="Department"></div>
+          <div class="col-md-12"><textarea class="form-control" name="address" placeholder="Address"></textarea></div>
+          <div class="col-md-6">
+            <select class="form-select" name="gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary mt-3">Register</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

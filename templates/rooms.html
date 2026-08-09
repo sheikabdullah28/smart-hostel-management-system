@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+  <h3 class="mb-3">Available Rooms</h3>
+  <table class="table table-striped">
+    <thead>
+      <tr><th>Room</th><th>Type</th><th>Capacity</th><th>Rent</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for room in rooms %}
+      <tr>
+        <td>{{ room['room_number'] }}</td>
+        <td>{{ room['room_type'] }}</td>
+        <td>{{ room['capacity'] }}</td>
+        <td>{{ room['rent'] }}</td>
+        <td>{{ room['status'] }}</td>
+        <td>
+          {% if room['status'] == 'Available' %}
+          <form method="post" action="{{ url_for('apply_room') }}">
+            <input type="hidden" name="room_id" value="{{ room['id'] }}">
+            <button class="btn btn-sm btn-primary">Apply</button>
+          </form>
+          {% else %}
+          <span class="text-muted">Unavailable</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

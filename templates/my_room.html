@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <h3 class="mb-3">My Room</h3>
+      {% if allocation %}
+      <ul class="list-group">
+        <li class="list-group-item"><strong>Room:</strong> {{ allocation['room_number'] }}</li>
+        <li class="list-group-item"><strong>Type:</strong> {{ allocation['room_type'] }}</li>
+        <li class="list-group-item"><strong>Rent:</strong> {{ allocation['rent'] }}</li>
+        <li class="list-group-item"><strong>Allocated At:</strong> {{ allocation['allocated_at'] }}</li>
+      </ul>
+      <a class="btn btn-primary mt-3" href="{{ url_for('receipt') }}">Download Receipt</a>
+      {% else %}
+      <div class="alert alert-warning">No room allocated yet.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

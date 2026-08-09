@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+  <h3>Rooms</h3>
+  <table class="table table-striped">
+    <thead><tr><th>Room</th><th>Type</th><th>Capacity</th><th>Rent</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for room in rooms %}
+      <tr><td>{{ room['room_number'] }}</td><td>{{ room['room_type'] }}</td><td>{{ room['capacity'] }}</td><td>{{ room['rent'] }}</td><td>{{ room['status'] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

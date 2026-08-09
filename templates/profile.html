@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <h3 class="mb-3">Profile</h3>
+      <form method="post">
+        <div class="row g-3">
+          <div class="col-md-6"><input class="form-control" name="full_name" value="{{ student['full_name'] }}" required></div>
+          <div class="col-md-6"><input class="form-control" name="phone" value="{{ student['phone'] }}"></div>
+          <div class="col-md-6"><input class="form-control" name="course" value="{{ student['course'] }}"></div>
+          <div class="col-md-6"><input class="form-control" name="department" value="{{ student['department'] }}"></div>
+          <div class="col-md-12"><textarea class="form-control" name="address">{{ student['address'] }}</textarea></div>
+        </div>
+        <button class="btn btn-primary mt-3">Update Profile</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

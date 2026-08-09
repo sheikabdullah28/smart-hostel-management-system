@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+  <h3>Fee Status</h3>
+  <table class="table table-striped">
+    <thead><tr><th>Amount</th><th>Due Date</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for fee in fees %}
+      <tr><td>{{ fee['amount'] }}</td><td>{{ fee['due_date'] }}</td><td>{{ fee['status'] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

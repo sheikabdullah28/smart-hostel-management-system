@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-3 fw-bold">Welcome to Smart Hostel</h1>
+  <p class="lead">Secure, simple, and smart living management for customers and admins.</p>
+  <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('login') }}">Get Started</a>
+    <a class="btn btn-outline-primary btn-lg" href="{{ url_for('register') }}">Register Now</a>
+  </div>
+</div>
+{% endblock %}

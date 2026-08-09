@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+  <h3>Notice Board</h3>
+  {% for notice in notices %}
+  <div class="border rounded p-3 mb-3">
+    <h5>{{ notice['title'] }}</h5>
+    <p>{{ notice['message'] }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

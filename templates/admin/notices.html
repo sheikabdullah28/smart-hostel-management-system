@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card p-4">
+      <h3>Publish Notice</h3>
+      <form method="post">
+        <div class="mb-3"><input class="form-control" name="title" placeholder="Title" required></div>
+        <div class="mb-3"><textarea class="form-control" name="message" rows="4" placeholder="Message" required></textarea></div>
+        <button class="btn btn-primary">Publish</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card p-4">
+      <h3>Published Notices</h3>
+      <ul>
+        {% for notice in notices %}
+        <li><strong>{{ notice['title'] }}</strong> - {{ notice['message'] }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

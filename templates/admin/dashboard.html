@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-3"><div class="card p-4"><h5>Students</h5><p class="display-6">{{ students_count }}</p></div></div>
+  <div class="col-md-3"><div class="card p-4"><h5>Rooms</h5><p class="display-6">{{ rooms_count }}</p></div></div>
+  <div class="col-md-3"><div class="card p-4"><h5>Complaints</h5><p class="display-6">{{ complaints_count }}</p></div></div>
+  <div class="col-md-3"><div class="card p-4"><h5>Notices</h5><p class="display-6">{{ notices_count }}</p></div></div>
+</div>
+<div class="mt-4 card p-4">
+  <h5 class="mb-3">Admin Quick Actions</h5>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_students') }}">Students</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_rooms') }}">Rooms</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_complaints') }}">Complaints</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_notices') }}">Notices</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_reports') }}">Reports</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_search') }}">Search</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_export') }}">Export CSV</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_export_pdf') }}">Export PDF</a>
+  </div>
+</div>
+{% endblock %}
